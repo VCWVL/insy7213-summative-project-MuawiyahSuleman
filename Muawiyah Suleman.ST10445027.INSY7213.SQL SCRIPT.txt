@@ -1,0 +1,384 @@
+-- Muawiyah Suleman
+-- ST10445027
+-- INSY7213 SUMMATIVE ASSIGNMENT
+
+-----------------------------------------------------------------------------------
+-- Question 1: Database Setup
+
+CREATE TABLE VOLUNTEER (
+    VOL_ID VARCHAR2(10) PRIMARY KEY,
+    VOL_FNAME VARCHAR2(50) NOT NULL,
+    VOL_SNAME VARCHAR2(50) NOT NULL,
+    CONTACT VARCHAR2(15) NOT NULL,
+    ADDRESS VARCHAR2(100) NOT NULL,
+    EMAIL VARCHAR2(100) NOT NULL
+);
+
+CREATE TABLE DONOR (
+    DONOR_ID VARCHAR2(10) PRIMARY KEY,
+    DONOR_FNAME VARCHAR2(50) NOT NULL,
+    DONOR_LNAME VARCHAR2(50) NOT NULL,
+    CONTACT_NO VARCHAR2(15) NOT NULL,
+    EMAIL VARCHAR2(100) NOT NULL
+);
+
+CREATE TABLE BIKE (
+    BIKE_ID VARCHAR2(10) PRIMARY KEY,
+    DESCRIPTION VARCHAR2(100) NOT NULL,
+    BIKE_TYPE VARCHAR2(50) NOT NULL,
+    MANUFACTURER VARCHAR2(50) NOT NULL
+);
+
+CREATE TABLE DONATION (
+    DONATION_ID NUMBER PRIMARY KEY,
+    DONOR_ID VARCHAR2(10) NOT NULL,
+    BIKE_ID VARCHAR2(10) NOT NULL,
+    VALUE NUMBER NOT NULL,
+    VOLUNTEER_ID VARCHAR2(10) NOT NULL,
+    DONATION_DATE DATE NOT NULL,
+    CONSTRAINT FK_DONOR FOREIGN KEY (DONOR_ID) REFERENCES DONOR(DONOR_ID),
+    CONSTRAINT FK_BIKE FOREIGN KEY (BIKE_ID) REFERENCES BIKE(BIKE_ID),
+    CONSTRAINT FK_VOLUNTEER FOREIGN KEY (VOLUNTEER_ID) REFERENCES VOLUNTEER(VOL_ID)
+);
+
+INSERT INTO VOLUNTEER VALUES ('vol101', 'Kenny', 'Temba', '0677277521', '10 Sands Road', 'kennyt@bikerus.com');
+INSERT INTO VOLUNTEER VALUES ('vol102', 'Mamelodi', 'Marks', '0737377522', '20 Langes Street', 'mamelodim@bikerus.com');
+INSERT INTO VOLUNTEER VALUES ('vol103', 'Ada', 'Andrews', '0817117523', '31 Williams Street', 'adanyaa@bikerus.com');
+INSERT INTO VOLUNTEER VALUES ('vol104', 'Evans', 'Tambala', '0697215244', '1 Free Road', 'evanst@bikerus.com');
+INSERT INTO VOLUNTEER VALUES ('vol105', 'Xolani', 'Samson', '0727122255', '12 Main Road', 'xolanis@bikerus.com');
+
+INSERT INTO DONOR VALUES ('DID11', 'Jeff', 'Wanya', '0827172250', 'wanyajeff@ymail.com');
+INSERT INTO DONOR VALUES ('DID12', 'Sthembeni', 'Pisho', '0837865670', 'sthepisho@ymail.com');
+INSERT INTO DONOR VALUES ('DID13', 'James', 'Temba', '0878978650', 'jimmy@ymail.com');
+INSERT INTO DONOR VALUES ('DID14', 'Luramo', 'Misi', '0826575650', 'luramom@ymail.com');
+INSERT INTO DONOR VALUES ('DID15', 'Abraham', 'Xolani', '0797656430', 'axolani@ymail.com');
+INSERT INTO DONOR VALUES ('DID16', 'Rumi', 'Jones', '0668899221', 'rjones@true.com');
+INSERT INTO DONOR VALUES ('DID17', 'Xolani', 'Redo', '0614553389', 'xredo@ymail.com');
+INSERT INTO DONOR VALUES ('DID18', 'Tenny', 'Stars', '0824228870', 'tenstars@true.com');
+INSERT INTO DONOR VALUES ('DID19', 'Tiny', 'Rambo', '0715554333', 'trambo@ymail.com');
+INSERT INTO DONOR VALUES ('DID20', 'Yannick', 'Leons', '0615554323', 'yleons@true.com');
+
+INSERT INTO BIKE VALUES ('B001', 'BMX AX1', 'Road Bike', 'BMX');
+INSERT INTO BIKE VALUES ('B002', 'Giant Domain 1', 'Road Bike', 'Giant');
+INSERT INTO BIKE VALUES ('B003', 'Ascent 26In', 'Mountain Bike', 'Raleigh');
+INSERT INTO BIKE VALUES ('B004', 'Canyon 6X', 'Kids Bike', 'Canyon');
+INSERT INTO BIKE VALUES ('B005', 'Marvel', 'Gravel Road Bike', 'BMX');
+INSERT INTO BIKE VALUES ('B006', 'Mountain 21 Speed', 'Mountain Bike', 'BMX');
+INSERT INTO BIKE VALUES ('B007', 'Canyon Roadster', 'Road Bike', 'Canyon');
+INSERT INTO BIKE VALUES ('B008', 'Legion 101', 'Hybrid Bike', 'BMX');
+INSERT INTO BIKE VALUES ('B009', 'Madonna 9', 'Road Bike', 'Trek');
+INSERT INTO BIKE VALUES ('B010', 'Comp 2022', 'Mountain Bike', 'Trek');
+INSERT INTO BIKE VALUES ('B011', 'BMX AX15', 'Road Bike', 'BMX');
+
+INSERT INTO DONATION VALUES (1, 'DID11', 'B001', 1500, 'vol101', TO_DATE('01-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (2, 'DID12', 'B002', 2500, 'vol101', TO_DATE('03-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (3, 'DID13', 'B003', 1000, 'vol103', TO_DATE('03-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (4, 'DID14', 'B004', 1750, 'vol105', TO_DATE('05-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (5, 'DID15', 'B006', 2000, 'vol101', TO_DATE('07-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (6, 'DID16', 'B007', 1800, 'vol105', TO_DATE('09-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (7, 'DID17', 'B008', 1500, 'vol101', TO_DATE('15-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (8, 'DID18', 'B009', 1500, 'vol103', TO_DATE('19-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (9, 'DID12', 'B010', 2500, 'vol103', TO_DATE('25-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (10, 'DID20', 'B005', 3500, 'vol105', TO_DATE('05-MAY-23', 'DD-MON-YY'));
+INSERT INTO DONATION VALUES (11, 'DID19', 'B011', 2500, 'vol103', TO_DATE('30-MAY-23', 'DD-MON-YY'));
+
+SELECT * FROM VOLUNTEER;
+SELECT * FROM DONOR;
+SELECT * FROM BIKE;
+SELECT * FROM DONATION
+
+-----------------------------------------------------------------------------------
+-- Question 2: Display donors with bikes valued over R1500
+
+SELECT 
+    DON.DONOR_ID AS "Donor ID",
+    B.BIKE_TYPE AS "Bike Type",
+    B.DESCRIPTION AS "Bike Description",
+    'R ' || DON.VALUE AS "Bike Value"
+FROM DONATION DON
+JOIN BIKE B ON DON.BIKE_ID = B.BIKE_ID
+WHERE DON.VALUE > 1500
+ORDER BY DON.DONOR_ID;
+
+-----------------------------------------------------------------------------------
+-- Question 3: Display Road Bikes with VAT calculations
+
+DECLARE
+    CONSTANT_VAT CONSTANT NUMBER := 0.15;
+    v_description BIKE.DESCRIPTION%TYPE;
+    v_manufacturer BIKE.MANUFACTURER%TYPE;
+    v_bike_type BIKE.BIKE_TYPE%TYPE;
+    v_value DONATION.VALUE%TYPE;
+    v_vat NUMBER;
+    v_total NUMBER;
+    
+    CURSOR bike_cursor IS
+        SELECT B.DESCRIPTION, B.MANUFACTURER, B.BIKE_TYPE, DON.VALUE
+        FROM BIKE B
+        JOIN DONATION DON ON B.BIKE_ID = DON.BIKE_ID
+        WHERE B.BIKE_TYPE = 'Road Bike';
+        
+BEGIN
+    OPEN bike_cursor;
+    LOOP
+        FETCH bike_cursor INTO v_description, v_manufacturer, v_bike_type, v_value;
+        EXIT WHEN bike_cursor%NOTFOUND;
+        
+        v_vat := v_value * CONSTANT_VAT;
+        v_total := v_value + v_vat;
+        
+        DBMS_OUTPUT.PUT_LINE('BIKE DESCRIPTION: ' || v_description);
+        DBMS_OUTPUT.PUT_LINE('BIKE MANUFACTURER: ' || v_manufacturer);
+        DBMS_OUTPUT.PUT_LINE('BIKE TYPE: ' || v_bike_type);
+        DBMS_OUTPUT.PUT_LINE('VALUE: R' || v_value);
+        DBMS_OUTPUT.PUT_LINE('VAT: R ' || v_vat);
+        DBMS_OUTPUT.PUT_LINE('TOTAL AMNT: R' || v_total);
+        DBMS_OUTPUT.PUT_LINE('--------------------------------------------------------------------------');
+    END LOOP;
+    CLOSE bike_cursor;
+END;
+/
+
+-----------------------------------------------------------------------------------
+-- Question 4: Create view for donations handled by vol105
+
+CREATE OR REPLACE VIEW vwBikeRUs AS
+SELECT 
+    D.DONOR_FNAME || ' ' || D.DONOR_LNAME AS DONOR_NAME,
+    D.CONTACT_NO,
+    B.BIKE_TYPE,
+    DON.DONATION_DATE
+FROM DONATION DON
+JOIN DONOR D ON DON.DONOR_ID = D.DONOR_ID
+JOIN BIKE B ON DON.BIKE_ID = B.BIKE_ID
+WHERE DON.VOLUNTEER_ID = 'vol105';
+
+-- Execute the view
+SELECT * FROM vwBikeRUs;
+
+/*
+Benefits of using Views:
+1. Simplified Queries: Views hide complex joins and allow users to query data 
+   without understanding the underlying table relationships. This makes it easier 
+   for non-technical staff to access relevant information.
+   
+2. Security: Views can restrict access to specific columns or rows, ensuring that 
+   users only see data they're authorized to view. For example, this view only 
+   shows donations handled by a specific volunteer, protecting other volunteers' data.
+*/
+
+-----------------------------------------------------------------------------------
+-- Question 5: Create procedure to display donor details for a specific bike
+
+CREATE OR REPLACE PROCEDURE spDonorDetails (p_bike_id IN VARCHAR2) AS
+    v_donor_name VARCHAR2(100);
+    v_contact VARCHAR2(15);
+    v_vol_fname VARCHAR2(50);
+    v_donation_date DATE;
+    v_bike_desc VARCHAR2(100);
+    
+BEGIN
+    -- Exception handling: Check if bike exists and retrieve donor details
+    SELECT 
+        D.DONOR_FNAME || ' ' || D.DONOR_LNAME,
+        D.CONTACT_NO,
+        V.VOL_FNAME,
+        DON.DONATION_DATE,
+        B.DESCRIPTION
+    INTO 
+        v_donor_name,
+        v_contact,
+        v_vol_fname,
+        v_donation_date,
+        v_bike_desc
+    FROM DONATION DON
+    JOIN DONOR D ON DON.DONOR_ID = D.DONOR_ID
+    JOIN VOLUNTEER V ON DON.VOLUNTEER_ID = V.VOL_ID
+    JOIN BIKE B ON DON.BIKE_ID = B.BIKE_ID
+    WHERE DON.BIKE_ID = p_bike_id;
+    
+    -- Display the information
+    DBMS_OUTPUT.PUT_LINE('ATTENTION: ' || v_donor_name || ' assisted by: ' || 
+                         v_vol_fname || ' ,donated the ' || v_bike_desc || 
+                         ' on the ' || TO_CHAR(v_donation_date, 'DD/MON/YY'));
+                         
+EXCEPTION
+    -- Exception handling: If no data is found for the given bike ID
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No donation record found for Bike ID ' || p_bike_id);
+    -- Exception handling: If multiple records are found (shouldn't happen with proper data)
+    WHEN TOO_MANY_ROWS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: Multiple donations found for Bike ID ' || p_bike_id);
+    -- Exception handling: Catch any other unexpected errors
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+
+-- Execute the procedure
+BEGIN
+    spDonorDetails('B004');
+END;
+/
+
+/*
+Exception Handling Comments:
+The exception handling in this procedure ensures robust error management:
+- NO_DATA_FOUND catches cases where the bike ID doesn't exist in donations
+- TOO_MANY_ROWS handles unexpected duplicate records
+- OTHERS catches any other database errors
+This prevents the procedure from crashing and provides meaningful error messages to users.
+*/
+
+
+-----------------------------------------------------------------------------------
+-- Question 6: Create function to calculate total donations by manufacturer
+
+/*
+Function Objective: This function calculates the total value of all bike donations 
+from a specific manufacturer. This helps BikesRUs analyze which manufacturers 
+contribute the most value to their inventory, aiding in donor relationships and 
+inventory planning.
+*/
+
+CREATE OR REPLACE FUNCTION fnTotalDonationsByManufacturer (
+    p_manufacturer IN VARCHAR2
+) RETURN NUMBER AS
+    v_total NUMBER := 0;
+BEGIN
+    -- Calculate total value of donations for the specified manufacturer
+    SELECT NVL(SUM(DON.VALUE), 0)
+    INTO v_total
+    FROM DONATION DON
+    JOIN BIKE B ON DON.BIKE_ID = B.BIKE_ID
+    WHERE UPPER(B.MANUFACTURER) = UPPER(p_manufacturer);
+    
+    RETURN v_total;
+    
+EXCEPTION
+    -- Exception handling: Return 0 if no data found
+    WHEN NO_DATA_FOUND THEN
+        RETURN 0;
+    -- Exception handling: Handle any other errors
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error in function: ' || SQLERRM);
+        RETURN -1; -- Return -1 to indicate an error occurred
+END;
+/
+
+-- Execute the function for different manufacturers
+DECLARE
+    v_bmx_total NUMBER;
+    v_trek_total NUMBER;
+    v_canyon_total NUMBER;
+BEGIN
+    v_bmx_total := fnTotalDonationsByManufacturer('BMX');
+    v_trek_total := fnTotalDonationsByManufacturer('Trek');
+    v_canyon_total := fnTotalDonationsByManufacturer('Canyon');
+    
+    DBMS_OUTPUT.PUT_LINE('Total Donations by Manufacturer:');
+    DBMS_OUTPUT.PUT_LINE('--------------------------------');
+    DBMS_OUTPUT.PUT_LINE('BMX: R' || v_bmx_total);
+    DBMS_OUTPUT.PUT_LINE('Trek: R' || v_trek_total);
+    DBMS_OUTPUT.PUT_LINE('Canyon: R' || v_canyon_total);
+    
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error executing function: ' || SQLERRM);
+END;
+/
+
+-----------------------------------------------------------------------------------
+-- Question 7: Display bike status using IF statements
+
+DECLARE
+    v_bike_id BIKE.BIKE_ID%TYPE;
+    v_bike_type BIKE.BIKE_TYPE%TYPE;
+    v_manufacturer BIKE.MANUFACTURER%TYPE;
+    v_value DONATION.VALUE%TYPE;
+    v_status VARCHAR2(10);
+    
+    CURSOR bike_cursor IS
+        SELECT B.BIKE_ID, B.BIKE_TYPE, B.MANUFACTURER, DON.VALUE
+        FROM BIKE B
+        JOIN DONATION DON ON B.BIKE_ID = DON.BIKE_ID
+        ORDER BY B.BIKE_ID;
+        
+BEGIN
+    OPEN bike_cursor;
+    LOOP
+        FETCH bike_cursor INTO v_bike_id, v_bike_type, v_manufacturer, v_value;
+        EXIT WHEN bike_cursor%NOTFOUND;
+        
+        -- Determine status based on value
+        IF v_value > 3000 THEN
+            v_status := '* * *';
+        ELSIF v_value > 1500 THEN
+            v_status := '* *';
+        ELSE
+            v_status := '*';
+        END IF;
+        
+        -- Display results
+        DBMS_OUTPUT.PUT_LINE('BIKE ID: ' || v_bike_id);
+        DBMS_OUTPUT.PUT_LINE('BIKE TYPE: ' || v_bike_type);
+        DBMS_OUTPUT.PUT_LINE('BIKE MANUFACTURER: ' || v_manufacturer);
+        DBMS_OUTPUT.PUT_LINE('BIKE VALUE: ' || v_value);
+        DBMS_OUTPUT.PUT_LINE('STATUS: ' || v_status);
+        DBMS_OUTPUT.PUT_LINE('------------------------------------------');
+    END LOOP;
+    CLOSE bike_cursor;
+END;
+/
+
+-----------------------------------------------------------------------------------
+-- Question 8: Display bike status using CASE statement
+
+SELECT 
+    B.BIKE_ID AS "BIK...",
+    B.BIKE_TYPE,
+    B.MANUFACTURER,
+    DON.VALUE,
+    CASE 
+        WHEN DON.VALUE > 3000 THEN '* * *'
+        WHEN DON.VALUE > 1500 THEN '* *'
+        ELSE '*'
+    END AS STATUS
+FROM BIKE B
+JOIN DONATION DON ON B.BIKE_ID = DON.BIKE_ID
+ORDER BY B.BIKE_ID;
+
+
+-----------------------------------------------------------------------------------
+-- Question 9.1: Create trigger to prevent deletion from DONATION table
+
+CREATE OR REPLACE TRIGGER trg_prevent_donation_delete
+BEFORE DELETE ON DONATION
+FOR EACH ROW
+BEGIN
+    RAISE_APPLICATION_ERROR(-20001, 
+        'Deletion not allowed: Donation records cannot be removed for audit purposes.');
+END;
+/
+
+-- Test the trigger
+DELETE FROM DONATION WHERE DONATION_ID = 1;
+
+-- Question 9.2: Create trigger to validate bike value on update
+
+CREATE OR REPLACE TRIGGER trg_validate_donation_value
+BEFORE UPDATE OF VALUE ON DONATION
+FOR EACH ROW
+BEGIN
+    IF :NEW.VALUE <= 0 THEN
+        RAISE_APPLICATION_ERROR(-20002, 
+            'Invalid value: Bike donation value must be greater than 0.');
+    END IF;
+END;
+/
+
+-- Test the trigger with invalid value
+UPDATE DONATION SET VALUE = 0 WHERE DONATION_ID = 1;
+
+-- Test the trigger with valid value
+UPDATE DONATION SET VALUE = 2000 WHERE DONATION_ID = 1;
